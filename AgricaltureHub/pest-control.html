@@ -1,101 +1,175 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Agri Hub | Pest Control Strategies - IPM, Organic Remedies & Detection
-    </title>
-    <meta
-      name="description"
-      content="Guide on identifying common pests and diseases, integrated pest management strategies, preventive measures, biological controls, organic remedies, and monitoring tips."
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-  </head>
-  <body class="bg-base-100">
-    <!-- Navbar -->
-    <div class="navbar bg-base-100 shadow-md sticky top-0 z-50">
-      <div class="navbar-start">
-        <div class="dropdown">
-          <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
-            <i class="fas fa-bars text-xl"></i>
-          </div>
-          <ul
-            tabindex="0"
-            class="menu menu-sm dropdown-content mt-3 z-[1] p-2 shadow bg-base-100 rounded-box w-52"
-          >
-            <li><a href="index.html">Home</a></li>
-            <li><a href="farming-guides.html">Farming Guides</a></li>
-            <li><a href="crop-details.html">Crop Details</a></li>
-            <li><a href="pest-control.html">Pest Control</a></li>
-            <li><a href="contact.html">Contact Experts</a></li>
-          </ul>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    Agri Hub | Pest Control Strategies - IPM, Organic Remedies & Detection
+  </title>
+  <meta name="description"
+    content="Guide on identifying common pests and diseases, integrated pest management strategies, preventive measures, biological controls, organic remedies, and monitoring tips." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/e9ce448b9c.js" crossorigin="anonymous"></script>
+</head>
+
+<body class="bg-base-100 flex flex-col min-h-screen">
+
+ <!-- Navbar -->
+  <header
+    class=" shadow relative flex flex-wrap sm:justify-start sm:flex-nowrap w-full py-3 bg-navbar border-b border-navbar-line ">
+    <nav class="max-w-340 w-full mx-auto px-4 sm:flex sm:items-center sm:justify-between">
+      <div class="flex items-center justify-between">
+
+        <!-- Logo -->
+        <a class="flex-none text-green-700 font-bold text-xl  text-foreground focus:outline-hidden focus:opacity-80"
+          href="index.html" aria-label="Brand">
+          <i class="fa-solid fa-plant-wilt"></i>
+          Agricultural Hub
+        </a>
+        <div class="sm:hidden">
+
+          <button onclick="toggleNavItems()" class=" text-2xl md:hidden">
+            <i class="fa-solid fa-bars"></i>
+          </button>
         </div>
-        <a href="index.html" class="btn btn-ghost text-xl"
-          ><i class="fas fa-seedling text-green-600 mr-2"></i>Agri Hub</a
-        >
       </div>
-      <div class="navbar-center hidden lg:flex">
-        <ul class="menu menu-horizontal px-1 gap-1">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="farming-guides.html">Farming Guides</a></li>
-          <li><a href="crop-details.html">Crop Details</a></li>
-          <li><a href="pest-control.html">Pest Control</a></li>
-          <li><a href="contact.html">Contact Experts</a></li>
-        </ul>
+      <div id="listItems"
+        class="hidden hs-collapse overflow-hidden transition-all duration-300 basis-full grow sm:block"
+        aria-labelledby="hs-navbar-example-collapse" role="region">
+        <div class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:ps-5">
+          <a class="font-medium text-primary-active focus:outline-hidden" href="index.html" aria-current="page">Home</a>
+          <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus"
+            href="farming-guides.html">Farming Guides</a>
+          <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus"
+            href="crop-details.html">Crop Details</a>
+          <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus"
+            href="pest-control.html">Pest Control</a>
+          <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus"
+            href="contact.html">Contact Experts</a>
+        </div>
       </div>
-      <div class="navbar-end">
-        <a href="contact.html" class="btn btn-sm btn-success text-white"
-          >Ask Expert <i class="fas fa-headset ml-1"></i
-        ></a>
+    </nav>
+  </header>
+
+  <!-- Page Header -->
+  <section class="bg-gradient-to-br from-green-50 to-emerald-50 py-12 px-4 border-b border-green-100">
+    <div class="max-w-4xl mx-auto text-center space-y-3">
+      <span
+        class="inline-block bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+        Plant Health & Protection
+      </span>
+      <h1 class="text-4xl font-bold text-gray-800">
+        Pest Control Strategies
+      </h1>
+      <p class="text-gray-600 text-base max-w-xl mx-auto">
+        Identification guide for common pests and diseases affecting crops, trees, and livestock, along with effective
+        IPM remedies.
+      </p>
+    </div>
+  </section>
+
+  <!-- Main Content: Section 4 -->
+  <main class="flex-grow max-w-7xl mx-auto px-4 py-10 space-y-10 w-full">
+
+    <!-- a. Guide on identifying common pests and diseases -->
+    <div class="space-y-6">
+      <div class="border-l-4 border-green-600 pl-4">
+        <h2 class="text-2xl font-bold text-gray-800">a. Identification Guide for Common Pests and Diseases</h2>
+        <p class="text-sm text-gray-600">Recognizing harmful pests and conditions affecting field crops, trees, and
+          livestock.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Crop Pest -->
+        <div class="bg-white rounded-xl shadow-sm border border-green-100 p-6 space-y-3">
+          <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-1 rounded">Field Crops</span>
+          <h3 class="text-lg font-bold text-gray-800">Aphids & Stem Borers</h3>
+          <p class="text-sm text-gray-600"><strong>Symptoms:</strong> Insects cluster on tender stems and leaf
+            undersides, sucking sap, causing leaf curling, stunted growth, and dead shoots.</p>
+        </div>
+        <!-- Tree Pest -->
+        <div class="bg-white rounded-xl shadow-sm border border-green-100 p-6 space-y-3">
+          <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-1 rounded">Trees & Orchards</span>
+          <h3 class="text-lg font-bold text-gray-800">Fruit Flies & Bark Beetles</h3>
+          <p class="text-sm text-gray-600"><strong>Symptoms:</strong> Puncture marks on ripening fruit skin causing
+            internal larvae rotting, and trunk wood-boring holes with fine sawdust.</p>
+        </div>
+        <!-- Livestock Pest -->
+        <div class="bg-white rounded-xl shadow-sm border border-green-100 p-6 space-y-3">
+          <span class="bg-green-100 text-green-800 text-xs font-bold px-2.5 py-1 rounded">Livestock</span>
+          <h3 class="text-lg font-bold text-gray-800">Ticks, Mites & Lice</h3>
+          <p class="text-sm text-gray-600"><strong>Symptoms:</strong> External blood-feeding parasites attached to
+            animal hide causing severe irritation, hair loss, and reduced weight.</p>
+        </div>
       </div>
     </div>
 
-    <!-- Page Header -->
-    <section class="bg-gradient-to-r from-amber-50 to-green-50 py-10 px-4">
-      <div class="max-w-7xl mx-auto text-center">
-        <h1 class="text-4xl font-bold text-amber-800">
-          <i class="fas fa-bug mr-3"></i>Pest Control & IPM Strategies
-        </h1>
-        <p class="text-gray-700 mt-3 text-lg max-w-3xl mx-auto">
-          Guide on identifying common pests and diseases affecting crops, trees,
-          and livestock. Integrated Pest Management (IPM) strategies including
-          preventive measures, biological controls, and organic remedies.
-        </p>
-      </div>
-    </section>
-
-    <!-- Main Content -->
-    <div class="max-w-7xl mx-auto px-4 py-8">
-      <!-- Pests Count -->
-      <div class="flex justify-between items-center mb-6">
-        <p class="text-gray-600">
-          <i class="fas fa-database mr-1 text-green-600"></i> Showing
-          pests/diseases
-        </p>
+    <!-- b. Integrated pest management (IPM) strategies -->
+    <div class="space-y-6">
+      <div class="border-l-4 border-green-600 pl-4">
+        <h2 class="text-2xl font-bold text-gray-800">b. Integrated Pest Management (IPM) Strategies</h2>
+        <p class="text-sm text-gray-600">Eco-friendly 3-tier approach for sustainable pest reduction.</p>
       </div>
 
-      <!-- Pests Grid -->
-      <div id="pestsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="text-center py-10 col-span-full">
-          Loading pests & diseases...
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-green-50/50 rounded-xl border border-green-200 p-6 space-y-2">
+          <div class="text-green-700 font-bold text-lg">1. Preventive Measures</div>
+          <p class="text-sm text-gray-600">Practice proper crop rotation, maintain clean field sanitation, and space
+            crops adequately to deter initial pest colonization.</p>
+        </div>
+        <div class="bg-green-50/50 rounded-xl border border-green-200 p-6 space-y-2">
+          <div class="text-green-700 font-bold text-lg">2. Biological Controls</div>
+          <p class="text-sm text-gray-600">Introduce beneficial predatory insects (such as ladybugs or parasitic wasps)
+            to naturally suppress harmful pest populations.</p>
+        </div>
+        <div class="bg-green-50/50 rounded-xl border border-green-200 p-6 space-y-2">
+          <div class="text-green-700 font-bold text-lg">3. Organic Remedies</div>
+          <p class="text-sm text-gray-600">Use safe natural solutions like horticultural neem oil sprays, insecticidal
+            soaps, or organic-approved copper fungicides.</p>
         </div>
       </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="bg-gray-100 text-center py-6 mt-10">
-      <p>© <span id="live-date"></span> Agri Hub - Empowering Farmers</p>
-    </footer>
+    <!-- c. Tips for monitoring, early detection, and effective treatment -->
+    <div class="bg-green-700 text-white rounded-2xl p-8 space-y-6 shadow-sm">
+      <div class="border-b border-green-600 pb-3">
+        <h2 class="text-2xl font-bold">c. Monitoring, Early Detection, and Treatment Tips</h2>
+        <p class="text-green-100 text-sm mt-1">Proactive field management practices to avoid severe infestations.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 text-sm">
+        <div class="bg-green-800/60 p-4 rounded-xl border border-green-600 space-y-1">
+          <div class="font-bold text-white text-base">Weekly Scouting</div>
+          <p class="text-green-100 text-xs">Walk fields or orchards weekly, inspecting plant canopies and undersides of
+            leaves for early pest signs.</p>
+        </div>
+        <div class="bg-green-800/60 p-4 rounded-xl border border-green-600 space-y-1">
+          <div class="font-bold text-white text-base">Yellow Sticky Traps</div>
+          <p class="text-green-100 text-xs">Install yellow sticky cards and pheromone traps at crop level to track and
+            trap adult flying insects.</p>
+        </div>
+        <div class="bg-green-800/60 p-4 rounded-xl border border-green-600 space-y-1">
+          <div class="font-bold text-white text-base">Weather Tracking</div>
+          <p class="text-green-100 text-xs">Monitor humidity and weather shifts closely, as high moisture triggers
+            fungal pathogen breakouts.</p>
+        </div>
+        <div class="bg-green-800/60 p-4 rounded-xl border border-green-600 space-y-1">
+          <div class="font-bold text-white text-base">Targeted Treatment</div>
+          <p class="text-green-100 text-xs">Apply treatments only when pest populations surpass calculated economic
+            injury thresholds.</p>
+        </div>
+      </div>
+    </div>
 
-    <script src="./script.js"></script>
-  </body>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-100 text-center py-6 mt-10">
+    <p class="text-sm text-gray-600">© <span id="live-date"></span> Agri Hub - Empowering Farmers</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
 </html>

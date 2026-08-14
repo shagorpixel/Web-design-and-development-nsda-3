@@ -81,12 +81,12 @@ const guidesData = [
 ];
 
 
-
+const shoWingGuideConainer = document.getElementById("showing-guide-grid");
 const filterGuides = () => {
   const selectedCropType = document.getElementById("cropTypeFilter").value;
-  const selecteSeason = document.getElementById("seasonFilter").value;
-  const selectedMethod = document.getElementById("methodFilter").value;
-  const shoWingGuideConainer = document.getElementById("showing-guide-grid");
+  const selecteSeason = document.getElementById("seasonFilter").value 
+  const selectedMethod = document.getElementById("methodFilter").value ;
+  
 
   const filterData = guidesData.filter((item) => {
     const matchCrop = selectedCropType == "all" || selectedCropType == item.cropType;
@@ -113,12 +113,13 @@ const filterGuides = () => {
 
 //Modal Container
 const modalContainer = document.getElementById("guideModal");
+const modalContent = document.getElementById("modalContent");
 const modalToggle = (id) => {
   const singleGuide = guidesData.find(item => item.id === id);
   if (!singleGuide) return;
 
   
-  const modalContent = document.getElementById("modalContent");
+  
 
   modalContent.innerHTML = `
     <img src="${singleGuide.image}" alt="${singleGuide.title}" class="w-full h-48 object-cover rounded-xl mb-4" />
@@ -154,7 +155,36 @@ const modalToggle = (id) => {
 const closeModal = () => {
   modalContainer.classList.add("hidden");
 };
-filterGuides()
+if(shoWingGuideConainer){
+  filterGuides()
+}
 
 
 //Filter By Category Section For Crop Details Page
+
+const cropsContainer = document.getElementById("cropsContainer");
+
+
+function filterCrop(crop="all"){
+ 
+  const filteredCrops = crop === "all" 
+    ? guidesData 
+    : guidesData.filter(item => item.cropType === crop);
+
+  cropsContainer.innerHTML = filteredCrops.map(item => `<div class="bg-white rounded-xl p-5 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+            <div>
+            <div class="h-[200px] w-full"><img class="w-full h-full" src=${item.image} /></div>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-md font-semibold">${item.cropType}</span>
+                <span class="bg-blue-50 text-blue-700 text-xs px-2.5 py-1 rounded-md font-semibold">${item.season}</span>
+                <span class="bg-amber-50 text-amber-700 text-xs px-2.5 py-1 rounded-md font-semibold">${item.method}</span>
+              </div>
+              <h3 class="font-bold text-gray-800 text-lg mb-2">${item.title}</h3>
+              <p class="text-gray-600 text-sm leading-relaxed mb-4">${item.desc}</p>
+            </div>
+            <button onclick="modalToggle(${item.id})" class="w-full py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium rounded-lg transition-colors">
+              Read Guide
+            </button>
+          </div>`).join("");
+}
+filterCrop();
