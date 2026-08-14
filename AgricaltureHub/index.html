@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri Hub | Home</title>
+    <meta
+      name="description"
+      content="Agricultural Information Hub - farming guides, crop details, pest control strategies, and expert contact."
+    />
+    <meta
+      name="keywords"
+      content="agriculture, farming, crop details, pest control, expert advice"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css"
+      rel="stylesheet"
+    />
+    <script src="https://kit.fontawesome.com/e9ce448b9c.js" crossorigin="anonymous"></script>
+  </head>
+  <body class="bg-base-100">
+    <!-- Navbar -->
+    <header class=" shadow relative flex flex-wrap sm:justify-start sm:flex-nowrap w-full py-3 bg-navbar border-b border-navbar-line ">
+      <nav class="max-w-340 w-full mx-auto px-4 sm:flex sm:items-center sm:justify-between">
+    <div class="flex items-center justify-between">
+
+      <!-- Logo -->
+      <a  class="flex-none text-green-700 font-bold text-xl  text-foreground focus:outline-hidden focus:opacity-80" href="#" aria-label="Brand">
+        <i class="fa-solid fa-plant-wilt"></i>
+        Agricultural Hub
+      </a>
+      <div class="sm:hidden">
+
+        <button onclick="toggleNavItems()" class=" text-2xl md:hidden">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="listItems" class="hidden hs-collapse overflow-hidden transition-all duration-300 basis-full grow sm:block" aria-labelledby="hs-navbar-example-collapse" role="region">
+      <div class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:ps-5">
+        <a class="font-medium text-primary-active focus:outline-hidden" href="index.html" aria-current="page">Home</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="farming-guides.html">Farming Guides</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="crop-details.html">Crop Details</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="pest-control.html">Pest Control</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="contact.html">Contact Experts</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+    <!-- Hero -->
+    <section style="background-image: url('https://plus.unsplash.com/premium_photo-1661962692059-55d5a4319814?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');" class="hero min-h-[70vh] bg-gradient-to-br from-green-50 to-white">
+      <div class="hero-content text-center">
+        <div class="max-w-3xl">
+          <h1 class="text-5xl font-bold text-[#382D24] text-shadow">
+            </i>Wellcome To Agricalture Hub
+          </h1>
+          <p class="py-6 text-gray-700">
+            Comprehensive resource for farmers & agriculture enthusiasts. Expert
+            guides, crop insights, pest strategies, and direct expert contact.
+          </p>
+          <div class="flex gap-4 justify-center">
+            <a href="farming-guides.html" class="btn btn-primary"
+              >Explore Guides</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Sections -->
+    <section class="py-16 px-4 max-w-7xl mx-auto">
+      <h2 class="text-3xl font-bold text-center text-green-800 mb-8">
+        Essential Farming Resources
+      </h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="card bg-base-100 shadow-xl border border-green-100">
+          <figure class="px-6 pt-6">
+            <i class="fa-brands fa-readme text-6xl text-green-600"></i>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Farming Guides</h3>
+            <p>Step-by-step tutorials, seasonal calendars, best practices.</p>
+            <a href="farming-guides.html" class="btn btn-sm btn-primary"
+              >View →</a
+            >
+          </div>
+        </div>
+        <div class="card bg-base-100 shadow-xl border border-green-100">
+          <figure class="px-6 pt-6">
+            <i class="fa-solid fa-plate-wheat text-6xl text-lime-600"></i>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Crop Details</h3>
+            <p>
+              Grains, fruits, vegetables, cash crops - varieties, soil, harvest.
+            </p>
+            <a href="crop-details.html" class="btn btn-sm btn-primary"
+              >Explore →</a
+            >
+          </div>
+        </div>
+        <div class="card bg-base-100 shadow-xl border border-green-100">
+          <figure class="px-6 pt-6">
+            <i class="fas fa-bug text-6xl text-amber-700"></i>
+          </figure>
+          <div class="card-body">
+            <h3 class="card-title">Pest Control</h3>
+            <p>IPM strategies, organic remedies, early detection.</p>
+            <a href="pest-control.html" class="btn btn-sm btn-primary"
+              >Learn →</a
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-center py-6 mt-10">
+      <p>© <span id="live-date"></span> Agri Hub - Empowering Farmers</p>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>

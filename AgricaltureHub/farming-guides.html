@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agri Hub | Farming Guides</title>
+    <meta
+      name="description"
+      content="Farming guides categorized by crop types, seasons, and farming methods."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.css"
+      rel="stylesheet"
+    />
+    <script src="https://kit.fontawesome.com/e9ce448b9c.js" crossorigin="anonymous"></script>
+  </head>
+  <body class="bg-base-100">
+   <!-- Navbar -->
+    <header class=" shadow relative flex flex-wrap sm:justify-start sm:flex-nowrap w-full py-3 bg-navbar border-b border-navbar-line ">
+      <nav class="max-w-340 w-full mx-auto px-4 sm:flex sm:items-center sm:justify-between">
+    <div class="flex items-center justify-between">
+
+      <!-- Logo -->
+      <a  class="flex-none text-green-700 font-bold text-xl  text-foreground focus:outline-hidden focus:opacity-80" href="#" aria-label="Brand">
+        <i class="fa-solid fa-plant-wilt"></i>
+        Agricultural Hub
+      </a>
+      <div class="sm:hidden">
+
+        <button onclick="toggleNavItems()" class=" text-2xl md:hidden">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    <div id="listItems" class="hidden hs-collapse overflow-hidden transition-all duration-300 basis-full grow sm:block" aria-labelledby="hs-navbar-example-collapse" role="region">
+      <div class="flex flex-col gap-5 mt-5 sm:flex-row sm:items-center sm:justify-end sm:mt-0 sm:ps-5">
+        <a class="font-medium text-primary-active focus:outline-hidden" href="index.html" aria-current="page">Home</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="farming-guides.html">Farming Guides</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="crop-details.html">Crop Details</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="pest-control.html">Pest Control</a>
+        <a class="text-sm text-navbar-nav-foreground hover:text-primary-hover focus:outline-hidden focus:text-primary-focus" href="contact.html">Contact Experts</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+    <!-- Page Header -->
+    <section class="bg-gradient-to-r from-green-50 to-emerald-50 py-10 px-4">
+      <div class="max-w-7xl mx-auto text-center">
+        <h1 class="text-4xl font-bold text-green-800">
+          <i class="fas fa-chalkboard-user mr-3"></i>Farming Guides & Tutorials
+        </h1>
+        <p class="text-gray-700 mt-3 text-lg">
+          Step-by-step instructions, expert tips, and best practices for
+          effective farming
+        </p>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 py-8">
+      <!-- Filter Section - Simple Dropdowns -->
+      <div class="max-w-6xl mx-auto space-y-8">
+    
+    <!-- 1. Filter Section -->
+    <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+      
+      <!-- Filter Header -->
+      <div class="flex items-center gap-2 mb-6 text-emerald-700 font-bold text-base">
+        <i class="fa-solid fa-filter text-emerald-600"></i>
+        <span>Filter Guides</span>
+      </div>
+
+      <!-- Dropdowns Container -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Dropdown 1: Crop Type -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center text-xs font-semibold text-gray-700">
+            <span class="text-gray-600"><i class="fa-solid fa-tractor"></i></span>
+            <span>Crop Type</span>
+          </div>
+          <div class="relative">
+            <select id="cropTypeFilter" onchange="filterGuides()" class="w-full appearance-none bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all cursor-pointer">
+              <option value="all">All Crop Types</option>
+              <option value="Grains">Grains</option>
+              <option value="Vegetables">Vegetables</option>
+              <option value="Fruits">Fruits</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 text-xs">
+              ▼
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 2: Season -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center text-xs font-semibold text-gray-700">
+            <span class="text-gray-600"><i class="fa-regular fa-calendar-days"></i></span>
+            <span>Season</span>
+          </div>
+          <div class="relative">
+            <select id="seasonFilter" onchange="filterGuides()" class="w-full appearance-none bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all cursor-pointer">
+              <option value="all">All Seasons</option>
+              <option value="Summer">Summer</option>
+              <option value="Winter">Winter</option>
+              <option value="All Season">All Season</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 text-xs">
+              ▼
+            </div>
+          </div>
+        </div>
+
+        <!-- Dropdown 3: Farming Method -->
+        <div class="space-y-1.5">
+          <div class="flex justify-between items-center text-xs font-semibold text-gray-700">
+            <span class="text-gray-600"><i class="fa-solid fa-leaf"></i></span>
+            <span>Farming Method</span>
+          </div>
+          <div class="relative">
+            <select id="methodFilter" onchange="filterGuides()" class="w-full appearance-none bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 transition-all cursor-pointer">
+              <option value="all">All Methods</option>
+              <option value="Organic">Organic</option>
+              <option value="Hydroponics">Hydroponics</option>
+              <option value="Traditional">Traditional</option>
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500 text-xs">
+              ▼
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Card Container Section -->
+      <div>
+        <p>Showing guides..</p>
+        <div id="showing-guide-grid" class=" grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3">
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 text-center py-6 mt-10">
+      <p>© <span id="live-date"></span> Agri Hub - Empowering Farmers</p>
+    </footer>
+
+
+<!-- Modal Container -->
+<div id="guideModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50">
+
+  <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+
+    <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-xl w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div id="modalContent">
+      <!-- JavaScript will insert content here -->
+    </div>
+  </div>
+</div>
+    <script src="./script.js"></script>
+  </body>
+</html>
