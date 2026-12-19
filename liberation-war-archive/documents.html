@@ -1,120 +1,143 @@
-<!doctype html>
-<html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="description"
-      content="Browse historical documents related to the Liberation War of Bangladesh with simple category filtering."
-    />
-    <meta
-      name="keywords"
-      content="Liberation War documents, Bangladesh 1971, declaration, treaty, report, official correspondence"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Liberation War Archive | Documents</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents | Liberation War Archive — Bangladesh 1971</title>
+  <meta name="description" content="Catalog of historical documents of the Bangladesh Liberation War 1971: the Proclamation of Independence, the 7th March Speech, the Instrument of Surrender, the Blood Telegram and more.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#006a4e">
+  <link rel="icon" href="assets/img/hero-montage.jpg">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { archive: { green: '#006a4e', dark: '#004d38', red: '#f42a41', light: '#f4f7f5' } } } } }</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-white text-gray-800 font-sans">
 
-    <link
-      href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css"
-      rel="stylesheet"
-    />
-    <script src="https://cdn.tailwindcss.com"></script>
-  </head>
-  <body class="bg-base-200 text-base-content">
-    <header class="bg-base-100 shadow-sm">
-      <nav class="navbar max-w-6xl mx-auto">
-        <div class="flex-1">
-          <a href="index.html" class="text-xl font-bold"
-            >Liberation War Archive</a
-          >
-        </div>
-        <div class="flex-none">
-          <ul class="menu menu-horizontal px-1 hidden md:flex">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="documents.html">Documents</a></li>
-            <li><a href="interviews.html">Interviews</a></li>
-            <li><a href="gallery.html">Gallery</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
-          <div class="dropdown dropdown-end md:hidden">
-            <div tabindex="0" role="button" class="btn btn-ghost">Menu</div>
-            <ul
-              tabindex="0"
-              class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow"
-            >
-              <li><a href="index.html">Home</a></li>
-              <li><a href="documents.html">Documents</a></li>
-              <li><a href="interviews.html">Interviews</a></li>
-              <li><a href="gallery.html">Gallery</a></li>
-              <li><a href="contact.html">Contact</a></li>
-            </ul>
-          </div>
-        </div>
+  <header class="bg-archive-green text-white sticky top-0 z-40 shadow">
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg">
+        <span class="inline-block w-8 h-8 rounded-full bg-archive-red text-center leading-8 text-sm">71</span>
+        Liberation War Archive
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link active" href="documents.html">Documents</a>
+        <a class="nav-link" href="interviews.html">Interviews</a>
+        <a class="nav-link" href="gallery.html">Photographs</a>
+        <a class="nav-link" href="contact.html">Contact</a>
       </nav>
-    </header>
+      <button id="menuBtn" class="md:hidden px-3 py-1 border rounded" aria-label="Menu">&#9776;</button>
+    </div>
+    <nav id="mobileMenu" class="hidden md:hidden bg-archive-dark px-4 pb-4 flex flex-col gap-2 text-sm">
+      <a href="index.html">Home</a><a href="documents.html">Documents</a><a href="interviews.html">Interviews</a>
+      <a href="gallery.html">Photographs</a><a href="contact.html">Contact</a>
+    </nav>
+  </header>
 
-    <main class="max-w-6xl mx-auto px-4 py-10">
-      <section class="text-center mb-8">
-        <h1 class="text-4xl font-bold mb-3">Historical Documents</h1>
-        <p class="max-w-3xl mx-auto">
-          This page shows a simple list of historical document records from the
-          Liberation War archive. You can filter documents by category.
-        </p>
-      </section>
+  <main class="max-w-6xl mx-auto px-4 py-12">
+    <h1 class="text-2xl md:text-3xl font-bold text-archive-green">Historical Documents</h1>
+    <p class="text-gray-600 mt-2">Treaties, declarations and official correspondence &mdash; filter by type, then click any document for its full details (description, date and source).</p>
 
-      <section class="mb-8">
-        <div class="flex flex-wrap gap-2 justify-center">
-          <button
-            class="btn btn-sm btn-primary"
-            onclick="filterDocuments('All')"
-          >
-            All
-          </button>
-          <button class="btn btn-sm" onclick="filterDocuments('Declaration')">
-            Declaration
-          </button>
-          <button class="btn btn-sm" onclick="filterDocuments('Treaty')">
-            Treaty
-          </button>
-          <button
-            class="btn btn-sm"
-            onclick="filterDocuments('Official Correspondence')"
-          >
-            Official Correspondence
-          </button>
-          <button class="btn btn-sm" onclick="filterDocuments('Report')">
-            Report
-          </button>
-        </div>
-      </section>
+    <div class="flex flex-wrap gap-2 mt-5" id="docFilters">
+      <button data-filter="all" class="filter-btn active border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm">All</button>
+      <button data-filter="Declaration" class="filter-btn border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm">Declarations</button>
+      <button data-filter="Treaty" class="filter-btn border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm">Treaties</button>
+      <button data-filter="Correspondence" class="filter-btn border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm">Correspondence</button>
+      <button data-filter="Report" class="filter-btn border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm">Reports</button>
+    </div>
 
-      <section
-        id="documentsContainer"
-        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-      ></section>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
 
-      <dialog id="documentModal" class="modal">
-        <div class="modal-box">
-          <h3 id="modalTitle" class="font-bold text-xl"></h3>
-          <p id="modalCategory" class="mt-3"></p>
-          <p id="modalDate" class="mt-2"></p>
-          <p id="modalSource" class="mt-2"></p>
-          <p id="modalDescription" class="mt-4"></p>
-          <div class="modal-action">
-            <form method="dialog"><button class="btn">Close</button></form>
-          </div>
-        </div>
-      </dialog>
-    </main>
+      <article class="doc-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-type="Declaration"
+        data-title="Proclamation of Independence" data-date="10 April 1971 (effective 26 March 1971)"
+        data-source="Provisional Government of Bangladesh, Mujibnagar" data-img="assets/img/proclamation.jpg"
+        data-desc="The formal proclamation by which the elected representatives declared Bangladesh an independent sovereign state, backdated to 26 March 1971, and set up the provisional government at Mujibnagar.">
+        <img src="assets/img/proclamation.jpg" alt="Members of the Provisional Government of Bangladesh, 1971" class="w-full h-44 object-cover">
+        <div class="p-4"><span class="text-xs font-bold bg-archive-light text-archive-green px-2 py-1 rounded">Declaration</span>
+        <h2 class="font-bold mt-2">Proclamation of Independence</h2>
+        <p class="text-sm text-gray-500">10 April 1971 (effective 26 March 1971)</p>
+        <p class="text-sm text-archive-red font-semibold mt-2">View details &rarr;</p></div>
+      </article>
 
-    <footer
-      class="footer footer-center bg-base-300 text-base-content p-6 mt-10"
-    >
-      <aside>
-        <p>
-          Copyright 2026 Liberation War Archive. Created for learning purpose.
-        </p>
-      </aside>
-    </footer>
-    <script src="script.js"></script>
-  </body>
+      <article class="doc-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-type="Declaration"
+        data-title="The 7th March Speech" data-date="7 March 1971"
+        data-source="Bangabandhu Sheikh Mujibur Rahman, Race Course Maidan, Dhaka (UNESCO Memory of the World, 2017)" data-img="assets/img/march-7-speech.jpg"
+        data-desc="Ebarer sangram amader muktir sangram, ebarer sangram swadhinatar sangram. In this historic speech Sheikh Mujibur Rahman called on the people to prepare for the struggle for independence.">
+        <img src="assets/img/march-7-speech.jpg" alt="Sheikh Mujibur Rahman delivering the 7th March speech at Ramna Race Course, Dhaka, 1971" class="w-full h-44 object-cover">
+        <div class="p-4"><span class="text-xs font-bold bg-archive-light text-archive-green px-2 py-1 rounded">Declaration</span>
+        <h2 class="font-bold mt-2">The 7th March Speech</h2>
+        <p class="text-sm text-gray-500">7 March 1971</p>
+        <p class="text-sm text-archive-red font-semibold mt-2">View details &rarr;</p></div>
+      </article>
+
+      <article class="doc-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-type="Treaty"
+        data-title="Instrument of Surrender" data-date="16 December 1971"
+        data-source="Signed at Ramna Race Course, Dhaka; copy held at the Bangladesh Military Museum" data-img="assets/img/surrender-1971.jpg"
+        data-desc="Lieutenant-General A. A. K. Niazi, commander of the Pakistan Eastern Command, signed the surrender to Lieutenant-General Jagjit Singh Aurora, ending the war and confirming the birth of Bangladesh.">
+        <img src="assets/img/surrender-1971.jpg" alt="Instrument of Surrender, 16 December 1971" class="w-full h-44 object-cover">
+        <div class="p-4"><span class="text-xs font-bold bg-archive-light text-archive-green px-2 py-1 rounded">Treaty</span>
+        <h2 class="font-bold mt-2">Instrument of Surrender</h2>
+        <p class="text-sm text-gray-500">16 December 1971</p>
+        <p class="text-sm text-archive-red font-semibold mt-2">View details &rarr;</p></div>
+      </article>
+
+      <article class="doc-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-type="Correspondence"
+        data-title="The Blood Telegram" data-date="6 April 1971"
+        data-source="Archer K. Blood, US Consul General, Dhaka; US National Archives" data-img="assets/img/blood-telegram.jpg"
+        data-desc="In this famous dissent cable, US Consul General Archer Blood reported selective genocide in Dhaka and protested his own government&#39;s silence — one of the most important diplomatic documents of the war.">
+        <img src="assets/img/blood-telegram.jpg" alt="Reproduction of the Blood Telegram at the Liberation War Museum, Dhaka" class="w-full h-44 object-cover">
+        <div class="p-4"><span class="text-xs font-bold bg-archive-light text-archive-green px-2 py-1 rounded">Correspondence</span>
+        <h2 class="font-bold mt-2">The Blood Telegram</h2>
+        <p class="text-sm text-gray-500">6 April 1971</p>
+        <p class="text-sm text-archive-red font-semibold mt-2">View details &rarr;</p></div>
+      </article>
+
+      <article class="doc-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-type="Report"
+        data-title="Swadhin Bangla Betar Kendra Bulletins" data-date="March – December 1971"
+        data-source="Swadhin Bangla Betar Kendra (Free Bengal Radio), first broadcast from Kalurghat, Chattogram" data-img="assets/img/betar-bulletin.jpg"
+        data-desc="News bulletins of the clandestine radio station that carried the declaration of independence and kept the nation informed throughout the war. The bulletins and songs became the voice of the resistance.">
+        <img src="assets/img/betar-bulletin.jpg" alt="News bulletin of Swadhin Bangla Betar Kendra, 1971" class="w-full h-44 object-cover">
+        <div class="p-4"><span class="text-xs font-bold bg-archive-light text-archive-green px-2 py-1 rounded">Report</span>
+        <h2 class="font-bold mt-2">Swadhin Bangla Betar Kendra Bulletins</h2>
+        <p class="text-sm text-gray-500">March &ndash; December 1971</p>
+        <p class="text-sm text-archive-red font-semibold mt-2">View details &rarr;</p></div>
+      </article>
+
+      <article class="doc-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-type="Declaration"
+        data-title="India's Recognition of Bangladesh" data-date="6 December 1971"
+        data-source="Government of India, announced by Prime Minister Indira Gandhi" data-img="assets/img/mujibnagar-memorial.jpg"
+        data-desc="India formally recognised Bangladesh as an independent state on 6 December 1971 — the first major international recognition, followed days later by Bhutan.">
+        <img src="assets/img/mujibnagar-memorial.jpg" alt="Mujibnagar Memorial, Meherpur — seat of the provisional government" class="w-full h-44 object-cover">
+        <div class="p-4"><span class="text-xs font-bold bg-archive-light text-archive-green px-2 py-1 rounded">Declaration</span>
+        <h2 class="font-bold mt-2">India's Recognition of Bangladesh</h2>
+        <p class="text-sm text-gray-500">6 December 1971</p>
+        <p class="text-sm text-archive-red font-semibold mt-2">View details &rarr;</p></div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Document detail modal -->
+  <div id="docModal" class="modal fixed inset-0 bg-black/70 z-50 items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="bg-white rounded max-w-lg w-full p-6 relative">
+      <button id="docModalClose" class="absolute top-3 right-4 text-2xl" aria-label="Close">&times;</button>
+      <span id="docModalType" class="text-xs font-bold bg-archive-green text-white px-2 py-1 rounded"></span>
+      <h3 id="docModalTitle" class="text-xl font-bold mt-3"></h3>
+      <p id="docModalMeta" class="text-sm text-gray-500 mt-1"></p>
+      <img id="docModalImg" src="" alt="" class="w-full h-56 object-cover rounded mt-4">
+      <p id="docModalDesc" class="text-gray-600 mt-4 leading-relaxed"></p>
+      <p id="docModalSource" class="text-sm text-gray-500 mt-3"></p>
+    </div>
+  </div>
+
+  <footer class="bg-archive-dark text-gray-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm">
+      <p>&copy; <span id="year"></span> Liberation War Archive. Preserving the history of Bangladesh, 1971.</p>
+      <p>Photographs: Wikimedia Commons (public domain / free licences).</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
 </html>

@@ -1,70 +1,85 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Contact the Liberation War Archive administrator or contribute documents and photographs.">
-  <meta name="keywords" content="Liberation War Archive contact, contribute documents, Bangladesh archive contact form">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liberation War Archive | Contact</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
+  <title>Contact | Liberation War Archive — Bangladesh 1971</title>
+  <meta name="description" content="Contact the Liberation War Archive: ask a question, give feedback, or contribute documents and photographs from 1971.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#006a4e">
+  <link rel="icon" href="assets/img/hero-montage.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { archive: { green: '#006a4e', dark: '#004d38', red: '#f42a41', light: '#f4f7f5' } } } } }</script>
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body class="bg-base-200 text-base-content">
-  <header class="bg-base-100 shadow-sm">
-    <nav class="navbar max-w-6xl mx-auto">
-      <div class="flex-1"><a href="index.html" class="text-xl font-bold">Liberation War Archive</a></div>
-      <div class="flex-none">
-        <ul class="menu menu-horizontal px-1 hidden md:flex">
-          <li><a href="index.html">Home</a></li><li><a href="documents.html">Documents</a></li><li><a href="interviews.html">Interviews</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="dropdown dropdown-end md:hidden">
-          <div tabindex="0" role="button" class="btn btn-ghost">Menu</div>
-          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
-            <li><a href="index.html">Home</a></li><li><a href="documents.html">Documents</a></li><li><a href="interviews.html">Interviews</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
-      </div>
+<body class="bg-white text-gray-800 font-sans">
+
+  <header class="bg-archive-green text-white sticky top-0 z-40 shadow">
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-lg">
+        <span class="inline-block w-8 h-8 rounded-full bg-archive-red text-center leading-8 text-sm">71</span>
+        Liberation War Archive
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium">
+        <a class="nav-link" href="index.html">Home</a>
+        <a class="nav-link" href="documents.html">Documents</a>
+        <a class="nav-link" href="interviews.html">Interviews</a>
+        <a class="nav-link" href="gallery.html">Photographs</a>
+        <a class="nav-link active" href="contact.html">Contact</a>
+      </nav>
+      <button id="menuBtn" class="md:hidden px-3 py-1 border rounded" aria-label="Menu">&#9776;</button>
+    </div>
+    <nav id="mobileMenu" class="hidden md:hidden bg-archive-dark px-4 pb-4 flex flex-col gap-2 text-sm">
+      <a href="index.html">Home</a><a href="documents.html">Documents</a><a href="interviews.html">Interviews</a>
+      <a href="gallery.html">Photographs</a><a href="contact.html">Contact</a>
     </nav>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-10">
-    <section class="text-center mb-8">
-      <h1 class="text-4xl font-bold mb-3">Contact and Contribution</h1>
-      <p class="max-w-3xl mx-auto">You can send a message, provide feedback, or contribute documents and photographs to the archive using this form.</p>
-    </section>
-
-    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div class="lg:col-span-2 card bg-base-100 shadow">
-        <div class="card-body">
-          <h2 class="card-title">Contact Form</h2>
-          <form id="contactForm" class="space-y-4">
-            <div><label class="label"><span class="label-text">Name</span></label><input id="name" type="text" placeholder="Enter your name" class="input input-bordered w-full"></div>
-            <div><label class="label"><span class="label-text">Email</span></label><input id="email" type="email" placeholder="Enter your email" class="input input-bordered w-full"></div>
-            <div><label class="label"><span class="label-text">Subject</span></label><input id="subject" type="text" placeholder="Enter subject" class="input input-bordered w-full"></div>
-            <div><label class="label"><span class="label-text">Message</span></label><textarea id="message" class="textarea textarea-bordered w-full" rows="5" placeholder="Write your message"></textarea></div>
-            <div><label class="label"><span class="label-text">File Upload</span></label><input id="file" type="file" class="file-input file-input-bordered w-full"></div>
-            <p id="formMessage" class="text-sm font-semibold"></p>
-            <button type="submit" class="btn btn-primary">Submit Message</button>
-          </form>
+  <main class="bg-archive-light py-12">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold text-archive-green">Contact &amp; Contribute</h1>
+        <p class="text-gray-600 mt-3 leading-relaxed">Have a question, feedback, or a document or photograph from 1971 to share? Send it through the form &mdash; every contribution helps preserve this history.</p>
+        <div class="mt-6 space-y-2 text-sm">
+          <p><strong>Address:</strong> Liberation War Archive, Agargaon, Sher-e-Bangla Nagar, Dhaka-1207, Bangladesh</p>
+          <p><strong>Email:</strong> info@liberationwararchive.org</p>
+          <p><strong>Phone:</strong> +880 2-5500-0000 <span class="text-gray-400">(sample &mdash; replace with the real number)</span></p>
+          <p><strong>Visiting hours:</strong> Sunday &ndash; Thursday, 10:00 &ndash; 17:00</p>
         </div>
+        <img src="assets/img/mujibnagar-memorial.jpg" alt="Mujibnagar Memorial, Meherpur" class="w-full h-52 object-cover rounded shadow mt-8">
       </div>
-
-      <aside class="card bg-base-100 shadow">
-        <div class="card-body">
-          <h2 class="card-title">Archive Administrator</h2>
-          <p><strong>Name:</strong> Archive Office</p>
-          <p><strong>Email:</strong> archive@example.com</p>
-          <p><strong>Phone:</strong> +880 1700 000000</p>
-          <p><strong>Address:</strong> Dhaka, Bangladesh</p>
-          <div class="divider"></div>
-          <p>Please contact us if you have historical documents, photographs, interviews, or memories related to the Liberation War.</p>
-        </div>
-      </aside>
-    </section>
+      <form id="contactForm" class="bg-white rounded shadow p-6 self-start" novalidate>
+        <label class="block text-sm font-semibold" for="fName">Your name *</label>
+        <input id="fName" type="text" required class="w-full border rounded px-3 py-2 mt-1" placeholder="Full name">
+        <label class="block text-sm font-semibold mt-4" for="fEmail">Email *</label>
+        <input id="fEmail" type="email" required class="w-full border rounded px-3 py-2 mt-1" placeholder="you@example.com">
+        <label class="block text-sm font-semibold mt-4" for="fSubject">Subject *</label>
+        <select id="fSubject" required class="w-full border rounded px-3 py-2 mt-1">
+          <option value="">Choose a subject&hellip;</option>
+          <option>General inquiry</option>
+          <option>Contribute documents</option>
+          <option>Contribute photographs</option>
+          <option>Feedback</option>
+        </select>
+        <label class="block text-sm font-semibold mt-4" for="fMessage">Message *</label>
+        <textarea id="fMessage" rows="4" required class="w-full border rounded px-3 py-2 mt-1" placeholder="Write your message here&hellip;"></textarea>
+        <label class="block text-sm font-semibold mt-4" for="fFile">Attach a document or photograph (optional)</label>
+        <input id="fFile" type="file" accept="image/*,.pdf,.doc,.docx" multiple class="w-full border rounded px-3 py-2 mt-1 text-sm">
+        <p id="fileInfo" class="text-xs text-gray-500 mt-1"></p>
+        <p id="formError" class="text-red-600 text-sm mt-3 hidden"></p>
+        <p id="formSuccess" class="text-archive-green text-sm mt-3 hidden font-semibold">Thank you! Your message has been received. The archive team will reply by email.</p>
+        <button type="submit" class="bg-archive-green text-white px-6 py-2 rounded font-semibold mt-5 w-full">Send Message</button>
+      </form>
+    </div>
   </main>
 
-  <footer class="footer footer-center bg-base-300 text-base-content p-6 mt-10"><aside><p>Copyright 2026 Liberation War Archive. Created for learning purpose.</p></aside></footer>
-  <script src="script.js"></script>
+  <footer class="bg-archive-dark text-gray-300 py-8">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm">
+      <p>&copy; <span id="year"></span> Liberation War Archive. Preserving the history of Bangladesh, 1971.</p>
+      <p>Photographs: Wikimedia Commons (public domain / free licences).</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
 </body>
 </html>

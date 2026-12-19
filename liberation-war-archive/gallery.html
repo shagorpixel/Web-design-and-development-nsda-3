@@ -1,62 +1,143 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="description" content="View a simple photograph gallery for the Liberation War Archive with categories and zoom feature.">
-  <meta name="keywords" content="Liberation War photographs, Bangladesh 1971 gallery, historical photos, archive gallery">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Liberation War Archive | Gallery</title>
-
-  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-base-200 text-base-content">
-  <header class="bg-base-100 shadow-sm">
-    <nav class="navbar max-w-6xl mx-auto">
-      <div class="flex-1"><a href="index.html" class="text-xl font-bold">Liberation War Archive</a></div>
-      <div class="flex-none">
-        <ul class="menu menu-horizontal px-1 hidden md:flex">
-          <li><a href="index.html">Home</a></li><li><a href="documents.html">Documents</a></li><li><a href="interviews.html">Interviews</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li>
-        </ul>
-        <div class="dropdown dropdown-end md:hidden">
-          <div tabindex="0" role="button" class="btn btn-ghost">Menu</div>
-          <ul tabindex="0" class="menu dropdown-content bg-base-100 rounded-box z-10 mt-3 w-52 p-2 shadow">
-            <li><a href="index.html">Home</a></li><li><a href="documents.html">Documents</a></li><li><a href="interviews.html">Interviews</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="contact.html">Contact</a></li>
-          </ul>
-        </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Photographs | Liberation War Archive — Bangladesh 1971</title>
+    <meta
+      name="description"
+      content="Photograph gallery of the Bangladesh Liberation War 1971: key moments, places and memorials. Click any photograph to zoom and download."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#006a4e" />
+    <link rel="icon" href="assets/img/hero-montage.jpg" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="assets/css/style.css" />
+  </head>
+  <body class="bg-white text-gray-800 font-sans">
+    <header class="bg-archive-green text-white sticky top-0 bg-green-700 z-40 shadow">
+      <div
+        class="max-w-6xl mx-auto px-4 flex items-center justify-between h-16"
+      >
+        <a href="index.html" class="flex items-center gap-2 font-bold text-lg">
+          <span
+            class="inline-block w-8 h-8 rounded-full bg-archive-red text-center leading-8 text-sm"
+            >71</span
+          >
+          Liberation War Archive
+        </a>
+        <nav class="hidden md:flex gap-6 text-sm font-medium">
+          <a class="nav-link" href="index.html">Home</a>
+          <a class="nav-link" href="documents.html">Documents</a>
+          <a class="nav-link" href="interviews.html">Interviews</a>
+          <a class="nav-link active" href="gallery.html">Photographs</a>
+          <a class="nav-link" href="contact.html">Contact</a>
+        </nav>
+        <button
+          id="menuBtn"
+          class="md:hidden px-3 py-1 border rounded"
+          aria-label="Menu"
+        >
+          &#9776;
+        </button>
       </div>
-    </nav>
-  </header>
+      <nav
+        id="mobileMenu"
+        class="hidden md:hidden bg-archive-dark px-4 pb-4 flex flex-col gap-2 text-sm"
+      >
+        <a href="index.html">Home</a><a href="documents.html">Documents</a
+        ><a href="interviews.html">Interviews</a>
+        <a href="gallery.html">Photographs</a><a href="contact.html">Contact</a>
+      </nav>
+    </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-10">
-    <section class="text-center mb-8">
-      <h1 class="text-4xl font-bold mb-3">Photographs Gallery</h1>
-      <p class="max-w-3xl mx-auto">This gallery shows simple photo records using online open-source placeholder images. Click the zoom button to see a larger image.</p>
-    </section>
+    <main class="max-w-6xl mx-auto px-4 py-12">
+      <h1 class="text-2xl md:text-3xl font-bold text-archive-green">
+        Photograph Gallery
+      </h1>
+      <p class="text-gray-600 mt-2">
+        Key moments, places and memorials. Click any photograph to zoom, and use
+        the download button to save a copy.
+      </p>
 
-    <section class="mb-8">
-      <div class="flex flex-wrap gap-2 justify-center">
-        <button class="btn btn-sm btn-primary" onclick="filterGallery('All')">All</button>
-        <button class="btn btn-sm" onclick="filterGallery('Events')">Events</button>
-        <button class="btn btn-sm" onclick="filterGallery('Locations')">Locations</button>
-        <button class="btn btn-sm" onclick="filterGallery('People')">People</button>
-        <button class="btn btn-sm" onclick="filterGallery('Themes')">Themes</button>
+      <div class="flex flex-wrap gap-2 mt-5" id="photoFilters">
+        <button onclick="changeGalary('all')"
+          class="active border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm"
+        >
+          All
+        </button>
+        <button onclick="changeGalary('Declarations')"
+          class="border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm"
+        >
+          Declarations
+        </button>
+        <button onclick="changeGalary('Treaties')"
+          class="border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm"
+        >
+          Treaties
+        </button>
+        <button onclick="changeGalary('Correspondence')"
+          class="border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm"
+        >
+          Correspondence
+        </button>
+        <button onclick="changeGalary('Reports')"
+          class="border border-archive-green text-archive-green px-4 py-1 rounded-full text-sm"
+        >
+          Reports
+        </button>
       </div>
-    </section>
 
-    <section id="galleryContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
+      <div id="photographParent" class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
 
-    <dialog id="imageModal" class="modal">
-      <div class="modal-box max-w-4xl">
-        <h3 id="imageModalTitle" class="font-bold text-xl mb-4"></h3>
-        <img id="imageModalPhoto" src="" alt="Zoomed photo" class="w-full rounded-lg">
-        <p id="imageModalDescription" class="mt-4"></p>
-        <div class="modal-action"><form method="dialog"><button class="btn">Close</button></form></div>
+        <!--
+      <div class="photo-card bg-white border rounded shadow-sm overflow-hidden cursor-pointer" data-cat="Memorials">
+        <img src="assets/img/memorial-barisal.jpg" alt="Martyrs' Memorial Monument, Barisal" class="w-full h-44 object-cover">
+        <figcaption class="p-3 text-sm"><span class="font-semibold">Martyrs' Memorial Monument, Barisal</span><br><span class="text-gray-500 text-xs">Memorials</span></figcaption>
       </div>
-    </dialog>
-  </main>
+-->
+      </div>
+    </main>
 
-  <footer class="footer footer-center bg-base-300 text-base-content p-6 mt-10"><aside><p>Copyright 2026 Liberation War Archive. Created for learning purpose.</p></aside></footer>
-  <script src="script.js"></script>
-</body>
+    <!-- Lightbox -->
+    <div
+      id="lightbox"
+      class="lightbox fixed inset-0 bg-black/85 z-50 items-center justify-center p-4 flex-col"
+      role="dialog"
+      aria-modal="true"
+    >
+      <img id="lightboxImg" src="" alt="" class="rounded max-w-full" />
+      <p id="lightboxCaption" class="text-white mt-3 text-center"></p>
+      <div class="flex gap-3 mt-4">
+        <a
+          id="lightboxDownload"
+          href="#"
+          download
+          class="bg-archive-red text-white px-4 py-2 rounded text-sm font-semibold"
+          >Download photo</a
+        >
+        <button
+          id="lightboxClose"
+          class="bg-white text-gray-800 px-4 py-2 rounded text-sm font-semibold"
+        >
+          Close
+        </button>
+      </div>
+    </div>
+
+    <footer class="bg-archive-dark text-gray-300 py-8">
+      <div
+        class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between gap-4 text-sm"
+      >
+        <p>
+          &copy; <span id="year"></span> Liberation War Archive. Preserving the
+          history of Bangladesh, 1971.
+        </p>
+        <p>Photographs: Wikimedia Commons (public domain / free licences).</p>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+  </body>
 </html>

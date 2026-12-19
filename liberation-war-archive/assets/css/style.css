@@ -1,0 +1,9 @@
+html { scroll-behavior: smooth; }
+.nav-link:hover { color: #f42a41; }
+.nav-link.active { color: #f42a41; font-weight: 700; }
+.doc-card, .photo-card { transition: transform .2s ease, box-shadow .2s ease; }
+.doc-card:hover, .photo-card:hover { transform: translateY(-4px); box-shadow: 0 10px 25px rgba(0,0,0,.12); }
+.filter-btn.active { background: #006a4e; color: #fff; }
+.modal, .lightbox { display: none; }
+.modal.open, .lightbox.open { display: flex; }
+.lightbox img { max-height: 80vh; }
